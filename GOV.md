@@ -11,7 +11,8 @@ Define rules, approvals, and operational boundaries for the demo.
 - Approval requirements: Feature specs must be approved before any code is written
 - Business rules:
   - Demo should run with a single command (ideally `dotnet run --project <AppHost>`) after setup
-  - UI should display at least: current stats + a small chart (e.g., temperature over time)
+  - UI must be single-page and unauthenticated
+  - UI must display location map and all 4 required charts
 
 ## Security Governance
 
@@ -22,6 +23,7 @@ Define rules, approvals, and operational boundaries for the demo.
 - Authorization requirements: Not required for initial demo
 - Audit and logging expectations:
   - Ensure external API call telemetry includes request duration and error status
+  - Ensure cache check, cache-hit/miss, SQL timing, and frontend event logs are included
 
 ## AI Governance
 

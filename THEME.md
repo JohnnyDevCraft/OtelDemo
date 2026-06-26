@@ -14,8 +14,8 @@ Provide a minimal, reusable UI theme for the Angular demo.
 
 ## Typography
 
-- Heading Font: system default (or Inter if added later)
-- Body Font: system default
+- Heading Font: "Poppins", "Segoe UI", sans-serif
+- Body Font: "Inter", "Roboto", sans-serif
 
 ## Components
 

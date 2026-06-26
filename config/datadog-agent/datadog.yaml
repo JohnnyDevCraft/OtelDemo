@@ -1,0 +1,25 @@
+api_key: ${DD_API_KEY}
+site: ${DD_SITE}
+env: ${DD_ENV}
+
+apm_config:
+  enabled: ${DD_APM_ENABLED}
+
+logs_enabled: ${DD_LOGS_ENABLED}
+enable_payloads:
+  events: ${DD_ENABLE_PAYLOADS_EVENTS}
+  series: ${DD_ENABLE_PAYLOADS_SERIES}
+  service_checks: ${DD_ENABLE_PAYLOADS_SERVICE_CHECKS}
+  sketches: ${DD_ENABLE_PAYLOADS_SKETCHES}
+
+otlp_config:
+  logs:
+    enabled: ${DD_OTLP_CONFIG_LOGS_ENABLED}
+  receiver:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+dogstatsd_non_local_traffic: true

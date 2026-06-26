@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-100: #DFEEF9;
+  --color-primary-100-muted: #9BA9B7;
+  --color-primary-200: #CAE3F6;
+  --color-primary-200-muted: #8EA2B5;
+  --color-primary-300: #AAD3F0;
+  --color-primary-300-muted: #7998B1;
+  --color-primary-400: #6BB1E4;
+  --color-primary-400-muted: #5081A9;
+  --color-primary-500: #2B90D9;
+  --color-primary-500-muted: #266CA2;
+  --color-primary-600: #017AD1;
+  --color-primary-600-muted: #0B5E9D;
+  --color-primary-700: #0069CC;
+  --color-primary-700-muted: #0B5399;
+  --color-primary-800: #0059C6;
+  --color-primary-800-muted: #0B4895;
+  --color-primary-900: #0048C0;
+  --color-primary-900-muted: #0B3D91;
+  --color-secondary-100: #F2FBF1;
+  --color-secondary-100-muted: #A8B2B1;
+  --color-secondary-200: #E9F9E8;
+  --color-secondary-200-muted: #A2B0AB;
+  --color-secondary-300: #DCF5D9;
+  --color-secondary-300-muted: #9AAEA2;
+  --color-secondary-400: #C2EEBD;
+  --color-secondary-400-muted: #89A990;
+  --color-secondary-500: #A8E6A1;
+  --color-secondary-500-muted: #78A47D;
+  --color-secondary-600: #97E18E;
+  --color-secondary-600-muted: #6DA171;
+  --color-secondary-700: #8ADD80;
+  --color-secondary-700-muted: #649E68;
+  --color-secondary-800: #7DDA72;
+  --color-secondary-800-muted: #5C9C5F;
+  --color-secondary-900: #6FD664;
+  --color-secondary-900-muted: #539956;
+  --color-tertiary-100: #FCFDFE;
+  --color-tertiary-100-muted: #AEB3BA;
+  --color-tertiary-200: #FAFCFE;
+  --color-tertiary-200-muted: #ADB2BA;
+  --color-tertiary-300: #F7FAFD;
+  --color-tertiary-300-muted: #ABB1B9;
+  --color-tertiary-400: #F0F7FC;
+  --color-tertiary-400-muted: #A7AFB8;
+  --color-tertiary-500: #EAF3FB;
+  --color-tertiary-500-muted: #A3ACB8;
+  --color-tertiary-600: #E6F1FA;
+  --color-tertiary-600-muted: #A0ABB7;
+  --color-tertiary-700: #E3EFFA;
+  --color-tertiary-700-muted: #9EAAB7;
+  --color-tertiary-800: #E0EDF9;
+  --color-tertiary-800-muted: #9CA8B7;
+  --color-tertiary-900: #DCEBF8;
+  --color-tertiary-900-muted: #9AA7B6;
+  --color-text-light: #FFFFFF;
+  --color-text-dark: #1E1E1E;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+}

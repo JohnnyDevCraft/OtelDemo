@@ -4,22 +4,22 @@
 
 - Active Mode: `DevCraft`
 - Project Name: `OtelDemo`
-- Primary Goal: Demo Microsoft Aspire (.NET) orchestration + OpenTelemetry instrumentation, exporting traces/metrics/logs to Datadog Agent (OTLP) and viewing telemetry in the Aspire dashboard; show telemetry around an external Weather API call; catalog/curate weather data into SQL Server via Docker containers orchestrated by Aspire.
-- Current Status: In design/specification (no implementation yet)
+- Primary Goal: Showcase OpenTelemetry and logging through a single-page, single-API demo where users enter a ZIP code and view 50-year historical weather analytics (temperature and rainfall) from Open-Meteo, with SQL Server caching and Aspire Dashboard + Datadog observability.
+- Current Status: Feature 001 done; Feature 002 Temperature Statistics is implemented and awaiting manual runtime validation.
 - Branching Model: Simple Branching
 - Master Branch: `master` (or `main`; set during repo init)
 
 ## Languages and Frameworks
 
 - Languages: C# (.NET)
-- Frameworks: ASP.NET Core, OpenTelemetry, Aspire (AppHost + services)
+- Frameworks: ASP.NET Core, OpenTelemetry, Aspire (AppHost + single API + Angular UI)
 - UI: Angular (simple dashboard with charts)
 - Data: SQL Server (Docker)
 
 ## Architecture
 
-- Selected Architecture: Aspire distributed application (AppHost orchestrates services/containers)
-- Supporting Architecture: OpenTelemetry SDK + instrumentation libraries; Datadog Agent as an OTLP receiver + Datadog exporter
+- Selected Architecture: Aspire distributed application (AppHost orchestrates one ASP.NET API, one Angular UI, SQL Server, and one Datadog Agent container)
+- Supporting Architecture: OpenTelemetry SDK + instrumentation libraries; Aspire Dashboard and Datadog Agent as OTLP targets.
 
 ## Tools
 
@@ -51,13 +51,14 @@
   - No secrets committed; all secrets via environment variables.
 - Security Concerns:
   - Datadog API key and any external API keys must be injected via env vars.
+  - No authentication required for the demo UI.
   - Avoid exposing readiness endpoints beyond local demo context.
 
 ## Current Priorities
 
-- Priority 1: Define the module boundaries and data model for weather ingestion + curation
-- Priority 2: Define telemetry requirements (external API call spans, logging correlation, OTLP export)
-- Priority 3: Define containerization + volume-based Datadog Agent config approach
+- Priority 1: Design Feature 002 Temperature Statistics (ZIP input, geocoding, SQL cache, Open-Meteo retrieval, temperature charts).
+- Priority 2: Clarify date basis, ZIP-code scope, schema initialization, chart tooling, and archive request strategy.
+- Priority 3: Preserve Feature 001 Aspire + Datadog logging behavior through the first weather workflow.
 
 ## Working Agreements
 

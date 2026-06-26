@@ -1,0 +1,117 @@
+<main class="weather-page">
+  <header class="page-header">
+    <img class="brand-logo" src="/logo_concept_1.png" alt="OtelDemo" />
+    <div>
+      <p class="eyebrow">Historical temperature statistics</p>
+      <h1>Look back at today, fifty years at a time.</h1>
+    </div>
+  </header>
+
+  <section class="search-panel" aria-labelledby="search-title">
+    <div>
+      <h2 id="search-title">Choose a location</h2>
+      <p>Enter a US ZIP code and we will chart today's highs and lows across the historical record.</p>
+    </div>
+
+    <form class="zip-form" (ngSubmit)="search()" novalidate>
+      <label for="zip-code">ZIP code</label>
+      <div class="zip-row">
+        <input
+          id="zip-code"
+          name="zipCode"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          maxlength="5"
+          pattern="\d{5}"
+          [(ngModel)]="zipCode"
+          [class.invalid]="isZipInvalid"
+          placeholder="37201" />
+        <button type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Loading...' : 'Show history' }}
+        </button>
+      </div>
+      @if (isZipInvalid) {
+        <p class="field-error">Use exactly five digits.</p>
+      }
+    </form>
+  </section>
+
+  @if (errorMessage) {
+    <section class="state-card error-state" role="alert">
+      <h2>We hit a weather pocket.</h2>
+      <p>{{ errorMessage }}</p>
+    </section>
+  }
+
+  @if (isLoading) {
+    <section class="state-card loading-state" aria-live="polite">
+      <span class="loader"></span>
+      <div>
+        <h2>Building the fifty-year view...</h2>
+        <p>Checking cache, geocoding if needed, and collecting temperature observations.</p>
+      </div>
+    </section>
+  } @else if (result) {
+    <section class="location-card" aria-label="Resolved location">
+      <div>
+        <p class="eyebrow">Resolved location</p>
+        <h2>{{ result.location.name }}, {{ result.location.state }}</h2>
+      </div>
+      <dl>
+        <div>
+          <dt>ZIP</dt>
+          <dd>{{ result.location.zipCode }}</dd>
+        </div>
+        <div>
+          <dt>Latitude</dt>
+          <dd>{{ result.location.latitude }}</dd>
+        </div>
+        <div>
+          <dt>Longitude</dt>
+          <dd>{{ result.location.longitude }}</dd>
+        </div>
+        <div>
+          <dt>Years</dt>
+          <dd>{{ result.actualYearCount }} / {{ result.expectedYearCount }}</dd>
+        </div>
+      </dl>
+      @if (!result.isComplete) {
+        <p class="coverage-note">Some historical observations were unavailable, so the charts show every year we could retrieve.</p>
+      }
+    </section>
+
+    <section class="map-panel" aria-label="Map of resolved location">
+      <div id="location-map"></div>
+    </section>
+
+    <section class="chart-grid" aria-label="Temperature charts">
+      <article class="chart-card">
+        <div>
+          <p class="eyebrow">Highs</p>
+          <h2>Daily high by year</h2>
+        </div>
+        <div class="chart-frame">
+          <canvas baseChart type="line" [data]="highChartData" [options]="chartOptions"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <p class="eyebrow">Lows</p>
+          <h2>Daily low by year</h2>
+        </div>
+        <div class="chart-frame">
+          <canvas baseChart type="line" [data]="lowChartData" [options]="chartOptions"></canvas>
+        </div>
+      </article>
+    </section>
+  } @else {
+    <section class="state-card empty-state">
+      <div class="empty-orb" aria-hidden="true"></div>
+      <div>
+        <h2>Start with a ZIP code.</h2>
+        <p>The first search may call Open-Meteo; future searches reuse the data we have already collected.</p>
+      </div>
+    </section>
+  }
+</main>
